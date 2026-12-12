@@ -6,7 +6,7 @@ export const siteConfig = {
   url: siteUrl.replace(/\/$/, ""),
   // Top bar logo (an image in public/). To change it, replace the file or point `src` at a new
   // one and update width/height (the file's pixel size); the alt text is the translated site name.
-  logo: { src: "/brand/logo-zenwick.png", width: 1024, height: 1024 },
+  logo: { src: "/brand/logo-zenwick.png", width: 765, height: 772 },
   // Share / Open Graph image (1200×630).
   ogImage: { src: "/brand/og-zenwick.jpg", width: 1200, height: 630 },
 };
