@@ -140,9 +140,14 @@ export function LobbyScreen({
     setSignInOpen(true);
   }, [user, ready]);
   const [launchingThirdParty, setLaunchingThirdParty] = useState(false);
+  // Z-AI top-nav pill → backend launch_third_party → open one-time partner URL.
   const openThirdParty = useCallback(async () => {
     if (launchingThirdParty) return;
-    setAccountOpen(false);
+    if (!user) {
+      setAuthView("login");
+      setSignInOpen(true);
+      return;
+    }
     setLaunchingThirdParty(true);
     try {
       const response = await fetch("/api/third-party/launch", {
@@ -171,7 +176,7 @@ export function LobbyScreen({
     } finally {
       setLaunchingThirdParty(false);
     }
-  }, [launchingThirdParty, t.auth.thirdPartyFailed]);
+  }, [launchingThirdParty, t.auth.thirdPartyFailed, user]);
   const accountRef = useRef<HTMLDivElement>(null);
   const accountSheetRef = useRef<HTMLDivElement>(null);
   const notifyRef = useRef<HTMLDivElement>(null);
@@ -539,7 +544,7 @@ export function LobbyScreen({
             />
           </LobbyLink>
         </h1>
-        <TopNav route={navRoute} />
+        <TopNav route={navRoute} onFeaturedClick={() => void openThirdParty()} featuredBusy={launchingThirdParty} />
         <div className="ml-auto flex h-16 shrink-0 items-center gap-2">
           {user?.username ? <WalletPill wallet={wallet} className="md:min-w-48" /> : null}
           {/* PC only; phones search from the bottom tab bar (MobileTabBar). */}
@@ -612,15 +617,6 @@ export function LobbyScreen({
                   >
                     {t.profile.title}
                   </LobbyLink>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    disabled={launchingThirdParty}
-                    onClick={() => void openThirdParty()}
-                    className="block w-full rounded-md px-3 py-2 text-left text-sm font-semibold whitespace-nowrap hover:bg-white/10 disabled:opacity-60"
-                  >
-                    {launchingThirdParty ? t.auth.openingThirdParty : t.auth.openThirdParty}
-                  </button>
                   <button
                     type="button"
                     role="menuitem"
@@ -950,15 +946,6 @@ export function LobbyScreen({
           >
             {t.profile.title}
           </LobbyLink>
-          <button
-            type="button"
-            role="menuitem"
-            disabled={launchingThirdParty}
-            onClick={() => void openThirdParty()}
-            className="block w-full rounded-md px-3 py-2 text-left text-sm font-semibold hover:bg-white/10 disabled:opacity-60"
-          >
-            {launchingThirdParty ? t.auth.openingThirdParty : t.auth.openThirdParty}
-          </button>
           {VIP_ENABLED ? (
             <LobbyLink
               href="/vip"

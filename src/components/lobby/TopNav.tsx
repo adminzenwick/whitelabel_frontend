@@ -9,7 +9,16 @@ import { TOP_NAV_LINKS_SHOWN, topNavItems } from "@/config/topNav";
 // The top bar links (config/topNav.ts). From lg they sit inline after the logo; below lg the
 // same list wraps to a second, horizontally scrollable row under the header (.top-nav in
 // globals.css). `route` is the shown page without the language prefix.
-export function TopNav({ route }: { route: string }) {
+// Featured pill (Z-AI): when `onFeaturedClick` is set it launches instead of navigating to /z-ai.
+export function TopNav({
+  route,
+  onFeaturedClick,
+  featuredBusy = false,
+}: {
+  route: string;
+  onFeaturedClick?: () => void;
+  featuredBusy?: boolean;
+}) {
   const { t } = useI18n();
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -44,16 +53,35 @@ export function TopNav({ route }: { route: string }) {
           return (
             <li key={item.id} className="shrink-0 snap-start">
               {item.featured ? (
-                <LobbyLink href={item.path} aria-current={active ? "page" : undefined} className="top-nav-link top-nav-featured">
-                  {/* Gradient border, glowing pill, shimmering gradient text and a twinkling
-                      sparkle; all static under reduced motion. The name is the text. */}
-                  <span className="zai-pill">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="zai-spark">
-                      <path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z" />
-                    </svg>
-                    <span className="zai-text">{t.topNav[item.labelKey]}</span>
-                  </span>
-                </LobbyLink>
+                onFeaturedClick ? (
+                  <button
+                    type="button"
+                    disabled={featuredBusy}
+                    onClick={onFeaturedClick}
+                    aria-busy={featuredBusy || undefined}
+                    className="top-nav-link top-nav-featured cursor-pointer border-0 bg-transparent disabled:cursor-wait disabled:opacity-70"
+                  >
+                    <span className="zai-pill">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="zai-spark">
+                        <path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z" />
+                      </svg>
+                      <span className="zai-text">
+                        {featuredBusy ? t.auth.openingThirdParty : t.topNav[item.labelKey]}
+                      </span>
+                    </span>
+                  </button>
+                ) : (
+                  <LobbyLink href={item.path} aria-current={active ? "page" : undefined} className="top-nav-link top-nav-featured">
+                    {/* Gradient border, glowing pill, shimmering gradient text and a twinkling
+                        sparkle; all static under reduced motion. The name is the text. */}
+                    <span className="zai-pill">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="zai-spark">
+                        <path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z" />
+                      </svg>
+                      <span className="zai-text">{t.topNav[item.labelKey]}</span>
+                    </span>
+                  </LobbyLink>
+                )
               ) : (
                 <LobbyLink
                   href={item.path}
