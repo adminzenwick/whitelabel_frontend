@@ -38,6 +38,20 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: siteConfig.name,
       description: siteConfig.description,
       locale: htmlLang(locale).replace("-", "_"),
+      images: [
+        {
+          url: siteConfig.ogImage.src,
+          width: siteConfig.ogImage.width,
+          height: siteConfig.ogImage.height,
+          alt: siteConfig.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteConfig.name,
+      description: siteConfig.description,
+      images: [siteConfig.ogImage.src],
     },
     robots: {
       index: true,
