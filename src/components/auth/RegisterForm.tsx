@@ -12,6 +12,7 @@ import { registerAccount } from "@/lib/auth";
 
 type Errors = {
   username?: boolean;
+  email?: boolean;
   password?: boolean;
   confirm?: boolean;
   phone?: boolean;
@@ -26,12 +27,14 @@ type Errors = {
 // full_name is letters/spaces/apostrophes; password min 6 on the API (kept at 8 here).
 export const USERNAME_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9_-]{6,20}$/;
 const REAL_NAME_PATTERN = /^[A-Za-z]+(?:[ '][A-Za-z]+)*$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_MIN = 6;
 const PHONE_MAX = 12;
 const PASSWORD_MIN = 8;
 
 const FOCUS_NAME: Record<keyof Errors, string> = {
   username: "username",
+  email: "email",
   password: "password",
   confirm: "confirm",
   phone: "phone",
@@ -43,6 +46,7 @@ export function RegisterForm({ onSuccess }: { onSuccess?: () => void }) {
   const router = useRouter();
   const { t, href } = useI18n();
   const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [country, setCountry] = useState(DEFAULT_COUNTRY);
@@ -66,6 +70,7 @@ export function RegisterForm({ onSuccess }: { onSuccess?: () => void }) {
 
     const next: Errors = {
       username: !USERNAME_PATTERN.test(username.trim()),
+      email: !EMAIL_PATTERN.test(email.trim()),
       password: password.length < PASSWORD_MIN,
       confirm: confirm !== password,
       phone: phone.length < PHONE_MIN || phone.length > PHONE_MAX,
@@ -84,6 +89,7 @@ export function RegisterForm({ onSuccess }: { onSuccess?: () => void }) {
     try {
       await registerAccount({
         username: username.trim(),
+        email: email.trim(),
         password,
         countryDial: countries.find((item) => item.iso === country)?.dial ?? "",
         phone,
@@ -120,6 +126,24 @@ export function RegisterForm({ onSuccess }: { onSuccess?: () => void }) {
         error={errors.username ? t.auth.errorUsername : null}
         busy={pending}
         autofocus
+      />
+
+      <TextField
+        id="register-email"
+        name="email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        maxLength={255}
+        label={t.auth.emailAddress}
+        value={email}
+        onChange={(value) => {
+          setEmail(value);
+          clear("email");
+        }}
+        error={errors.email ? t.auth.errorEmail : null}
+        busy={pending}
       />
 
       <PasswordField

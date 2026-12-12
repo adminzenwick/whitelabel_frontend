@@ -6,6 +6,7 @@ import { requestLocale, withLocale } from "@/lib/requestLocale";
 
 type RegisterBody = {
   username?: unknown;
+  email?: unknown;
   password?: unknown;
   password_confirmation?: unknown;
   phone?: unknown;
@@ -18,7 +19,7 @@ function errorJson(message: string, status: number, code?: ApiError["code"]) {
 }
 
 // POST /api/auth/register
-// Forwards username, password, password_confirmation, phone and real_name
+// Forwards username, email, password, password_confirmation, phone and real_name
 // (plus optional referral) to the backend sign-up endpoint
 // (apiConfig.registerPath, POST /api/signup), then
 // stores the returned `token` in the same HttpOnly; Secure; SameSite=Lax cookie as login.
@@ -32,18 +33,20 @@ export async function POST(request: Request) {
   }
 
   const username = typeof body.username === "string" ? body.username.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
   const password = typeof body.password === "string" ? body.password : "";
   const confirm = typeof body.password_confirmation === "string" ? body.password_confirmation : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const realName = typeof body.real_name === "string" ? body.real_name.trim() : "";
   const referral = typeof body.referral === "string" ? body.referral.trim() : "";
 
-  if (!username || !password || confirm !== password || !phone || !realName) {
+  if (!username || !email || !password || confirm !== password || !phone || !realName) {
     return errorJson("The request could not be completed.", 400, "api_failed");
   }
 
   const payloadBody: Record<string, string> = {
     username,
+    email,
     password,
     password_confirmation: confirm,
     phone,

@@ -62,6 +62,7 @@ export async function loginWithPassword({ identifier, password, remember }: Logi
 
 export type RegisterInput = {
   username: string;
+  email: string;
   password: string;
   /** Dial code without "+", e.g. "60". */
   countryDial: string;
@@ -77,6 +78,7 @@ export async function registerAccount(input: RegisterInput) {
   // `real_name` is stored by the backend as full_name.
   await postAuth("/api/auth/register", {
     username: input.username,
+    email: input.email,
     password: input.password,
     password_confirmation: input.password,
     phone: `+${input.countryDial}${input.phone}`,
