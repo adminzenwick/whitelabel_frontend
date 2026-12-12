@@ -72,7 +72,10 @@
     "errorAgree": "Please confirm to continue.",
     "registering": "Creating account…",
     "joinUs": "JOIN US",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "openThirdParty": "Open partner site",
+    "openingThirdParty": "Opening…",
+    "thirdPartyFailed": "Could not open the partner site. Try again."
   },
   "language": {
     "label": "Language",

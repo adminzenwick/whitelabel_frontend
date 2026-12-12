@@ -72,7 +72,10 @@
     "errorAgree": "โปรดยืนยันเพื่อดำเนินการต่อ",
     "registering": "กำลังสร้างบัญชี…",
     "joinUs": "เข้าร่วม",
-    "signOut": "ออกจากระบบ"
+    "signOut": "ออกจากระบบ",
+    "openThirdParty": "เปิดเว็บพาร์ทเนอร์",
+    "openingThirdParty": "กำลังเปิด…",
+    "thirdPartyFailed": "เปิดเว็บพาร์ทเนอร์ไม่ได้ ลองอีกครั้ง"
   },
   "language": {
     "label": "ภาษา",

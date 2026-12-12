@@ -72,7 +72,10 @@
     "errorAgree": "Vui lòng xác nhận để tiếp tục.",
     "registering": "Đang tạo tài khoản…",
     "joinUs": "THAM GIA",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "openThirdParty": "Mở trang đối tác",
+    "openingThirdParty": "Đang mở…",
+    "thirdPartyFailed": "Không mở được trang đối tác. Thử lại."
   },
   "language": {
     "label": "Ngôn ngữ",

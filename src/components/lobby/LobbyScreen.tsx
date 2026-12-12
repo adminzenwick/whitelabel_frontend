@@ -22,7 +22,7 @@ import { DepositHeader, DepositPage } from "@/components/lobby/DepositForm";
 import { WithdrawHeader, WithdrawPage } from "@/components/lobby/WithdrawForm";
 import { DepositSheet } from "@/components/lobby/DepositSheet";
 import { WalletPill } from "@/components/lobby/WalletPill";
-import { ToastHost } from "@/components/lobby/ToastHost";
+import { showToast, ToastHost } from "@/components/lobby/ToastHost";
 import { GameHost } from "@/components/lobby/GameView";
 import { ProviderGames, ProviderGamesSkeleton } from "@/components/lobby/ProviderGames";
 import { ProviderLaunch } from "@/components/lobby/ProviderLaunch";
@@ -139,6 +139,39 @@ export function LobbyScreen({
     setAuthView("login");
     setSignInOpen(true);
   }, [user, ready]);
+  const [launchingThirdParty, setLaunchingThirdParty] = useState(false);
+  const openThirdParty = useCallback(async () => {
+    if (launchingThirdParty) return;
+    setAccountOpen(false);
+    setLaunchingThirdParty(true);
+    try {
+      const response = await fetch("/api/third-party/launch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { url?: string; error?: string; message?: string }
+        | null;
+      const url = typeof payload?.url === "string" ? payload.url.trim() : "";
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (payload?.error === "signin") {
+        setAuthView("login");
+        setSignInOpen(true);
+        return;
+      }
+      showToast(
+        (typeof payload?.message === "string" && payload.message.trim()) || t.auth.thirdPartyFailed,
+      );
+    } catch {
+      showToast(t.auth.thirdPartyFailed);
+    } finally {
+      setLaunchingThirdParty(false);
+    }
+  }, [launchingThirdParty, t.auth.thirdPartyFailed]);
   const accountRef = useRef<HTMLDivElement>(null);
   const accountSheetRef = useRef<HTMLDivElement>(null);
   const notifyRef = useRef<HTMLDivElement>(null);
@@ -582,6 +615,15 @@ export function LobbyScreen({
                   <button
                     type="button"
                     role="menuitem"
+                    disabled={launchingThirdParty}
+                    onClick={() => void openThirdParty()}
+                    className="block w-full rounded-md px-3 py-2 text-left text-sm font-semibold whitespace-nowrap hover:bg-white/10 disabled:opacity-60"
+                  >
+                    {launchingThirdParty ? t.auth.openingThirdParty : t.auth.openThirdParty}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
                     onClick={() => {
                       setAccountOpen(false);
                       void signOut();
@@ -908,6 +950,15 @@ export function LobbyScreen({
           >
             {t.profile.title}
           </LobbyLink>
+          <button
+            type="button"
+            role="menuitem"
+            disabled={launchingThirdParty}
+            onClick={() => void openThirdParty()}
+            className="block w-full rounded-md px-3 py-2 text-left text-sm font-semibold hover:bg-white/10 disabled:opacity-60"
+          >
+            {launchingThirdParty ? t.auth.openingThirdParty : t.auth.openThirdParty}
+          </button>
           {VIP_ENABLED ? (
             <LobbyLink
               href="/vip"

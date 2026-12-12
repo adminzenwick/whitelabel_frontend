@@ -65,6 +65,8 @@ export const apiConfig = {
   // POST /task_list (token optional: adds progress) and /claim_task_reward { task_id }. Body has { locale }.
   taskListPath: "/task_list",
   claimTaskPath: "/claim_task_reward",
+  // POST /launch_third_party. Bearer token. Returns { data: { launch_url, expires_in } }.
+  launchThirdPartyPath: "/launch_third_party",
 };
 
 // Sportsbook. The product is the one picked in BO (GET /config data.sports_product);

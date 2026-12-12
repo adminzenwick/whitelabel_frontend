@@ -72,7 +72,10 @@
     "errorAgree": "请确认后继续。",
     "registering": "正在创建账号…",
     "joinUs": "立即加入",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "openThirdParty": "进入合作平台",
+    "openingThirdParty": "正在打开…",
+    "thirdPartyFailed": "无法打开合作平台，请重试。"
   },
   "language": {
     "label": "语言",

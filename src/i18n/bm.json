@@ -72,7 +72,10 @@
     "errorAgree": "Sila sahkan untuk meneruskan.",
     "registering": "Sedang membuat akaun…",
     "joinUs": "SERTAI KAMI",
-    "signOut": "Log keluar"
+    "signOut": "Log keluar",
+    "openThirdParty": "Buka laman rakan",
+    "openingThirdParty": "Membuka…",
+    "thirdPartyFailed": "Tidak dapat membuka laman rakan. Cuba lagi."
   },
   "language": {
     "label": "Bahasa",
