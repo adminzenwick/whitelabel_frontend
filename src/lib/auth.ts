@@ -2,7 +2,7 @@ import { ApiError, type ApiErrorCode } from "@/lib/api";
 import { markSignedIn } from "@/lib/token";
 
 export type LoginInput = {
-  /** Username or phone number, exactly as typed (trimmed by the caller). */
+  /** Username, email, or phone number, exactly as typed (trimmed by the caller). */
   identifier: string;
   password: string;
   remember: boolean;

@@ -23,8 +23,7 @@ export function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
     if (pending) return;
 
     const trimmed = identifier.trim();
-    // Email is not a sign-in identity. "@" is rejected before the request.
-    const errors = { identifier: !trimmed || trimmed.includes("@"), password: !password };
+    const errors = { identifier: !trimmed, password: !password };
     setFieldErrors(errors);
     setError(null);
     if (errors.identifier || errors.password) {

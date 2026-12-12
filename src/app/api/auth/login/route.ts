@@ -16,8 +16,8 @@ function errorJson(message: string, status: number, code?: ApiError["code"]) {
 
 // POST /api/auth/login
 // Forwards { username, password } to the backend sign-in endpoint
-// (apiConfig.loginPath, POST /api/signin). Username and phone both go in
-// `username`; the backend matches either. Email is not accepted.
+// (apiConfig.loginPath, POST /api/signin). Username, email, and phone all go
+// in `username`; the backend matches any of them.
 // The returned `token` is stored in an HttpOnly; Secure; SameSite=Lax cookie
 // and is never sent back in the JSON body. `session_token` is ignored.
 // `remember` is only used for the cookie maxAge and is not sent to the backend.
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   const password = typeof body.password === "string" ? body.password : "";
   const remember = body.remember === true;
 
-  if (!identifier || identifier.includes("@") || !password) {
+  if (!identifier || !password) {
     return errorJson("The request could not be completed.", 400, "api_failed");
   }
 
